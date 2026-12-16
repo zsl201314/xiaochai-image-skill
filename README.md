@@ -9,10 +9,10 @@ project.
 - 60+ image models: GPT Image 2.x, Nano Banana 3 (up to 8K), Seedream 5.5, Midjourney V9, Qwen Image
 - 70+ video models: Veo, Seedance, MiniMax H3, Muse and more
 - Speech, voice clone, music and sound effects
-- Pay per use, live prices, failed jobs refunded automatically
+- **5 free GPT images for new accounts** (`gpt-image-2.6-lite` / `gpt-image-2.5-lite`), then pay per use; failed jobs refunded automatically
 - One Python file, standard library only, no SDK to install
 
-给 AI 编程助手加上画图、改图、做视频、配音的能力。在 Claude Code 等工具里直接说「给首页做一张 4K 大图」「把这张产品图做成 10 秒视频」，助手会调用小柴生图 API 生成并保存到你的项目里。按次计费，价格实时读取，失败自动退款。
+给 AI 编程助手加上画图、改图、做视频、配音的能力。在 Claude Code 等工具里直接说「给首页做一张 4K 大图」「把这张产品图做成 10 秒视频」，助手会调用小柴生图 API 生成并保存到你的项目里。新注册送 5 张 GPT 低价组免费图，之后按次计费，价格实时读取，失败自动退款。
 
 | Text to image | Edit with a reference |
 |---|---|
@@ -29,8 +29,8 @@ cp -R xiaochai-image-skill/xiaochai-image ~/.claude/skills/        # Claude Code
 
 ## Get a key · 获取密钥
 
-1. Sign up at **https://rainbowchaii.com/open/**, recharge, create an API key (`sk-xc-...`).
-   注册后在控制台充值并创建密钥。收不到验证码请看垃圾箱。
+1. Sign up at **https://rainbowchaii.com/open/** and create an API key (`sk-xc-...`). The 5 free images need no recharge.
+   注册后在控制台创建密钥，送的 5 张不用充值就能用。收不到验证码请看垃圾箱。
 2. Save it (stored in `~/.config/xiaochai/key`, permission 600). **Nothing appears on screen while you paste - that is normal, just press Enter.**
    粘贴密钥时屏幕上不显示任何字，这是正常的，直接按回车。
 

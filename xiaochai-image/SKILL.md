@@ -16,12 +16,18 @@ refunded automatically). Be deliberate: one good request beats five guesses.
 
 Check with `python3 <skill-dir>/scripts/xiaochai.py balance`.
 
+New accounts get **5 free images** with `gpt-image-2.6-lite` or `gpt-image-2.5-lite`
+(one image per request, `-n 1`); `balance` shows how many are left. Use these models
+first while free images remain, and tell the user the image was free.
+
 If it says there is no key:
-1. Tell the user to sign up / log in at https://rainbowchaii.com/open/ , recharge, and
-   create an API key in the console (keys start with `sk-xc-`). Verification e-mails
+1. Tell the user to sign up / log in at https://rainbowchaii.com/open/ and create an API
+   key in the console (keys start with `sk-xc-`). The 5 free images work without
+   recharging; recharge for more. Verification e-mails
    sometimes land in the spam folder.
 2. Ask them to run this in their own terminal (the key is typed hidden and saved to
-   `~/.config/xiaochai/key` with permission 600):
+   `~/.config/xiaochai/key` with permission 600). Warn them that nothing appears on
+   screen while pasting, which is normal, and they just press Enter:
    `python3 <skill-dir>/scripts/xiaochai.py login`
    Alternatively they can set the environment variable `XIAOCHAI_API_KEY`.
 

@@ -224,10 +224,13 @@ def cmd_balance(a):
     root = BASE[:-3] if BASE.endswith("/v1") else BASE
     r = request("GET", root + "/open-api/balance", timeout=60)
     avail = r.get("availableCny", r.get("balanceCny"))
-    emit({"ok": True, "available_cny": avail, "balance_cny": r.get("balanceCny"),
-          "key_quota_cny": r.get("keyQuotaCny"), "key_spent_cny": r.get("keySpentCny")},
-         ["Available for this key: CNY %s (account balance CNY %s)" % (avail, r.get("balanceCny")),
-          "Recharge / manage keys: " + SITE])
+    free = [g for g in (r.get("freeImages") or []) if g.get("remaining")]
+    lines = ["Available for this key: CNY %s (account balance CNY %s)" % (avail, r.get("balanceCny"))]
+    for g in free:
+        lines.append("Free images left: %s (models: %s, 1 image per request)" % (g["remaining"], ", ".join(g.get("models") or [])))
+    lines.append("Recharge / manage keys: " + SITE)
+    emit({"ok": True, "available_cny": avail, "balance_cny": r.get("balanceCny"), "free_images": free,
+          "key_quota_cny": r.get("keyQuotaCny"), "key_spent_cny": r.get("keySpentCny")}, lines)
 
 
 def cmd_models(a):
